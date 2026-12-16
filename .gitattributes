@@ -1,54 +1,68 @@
-# Define the workspace as a DataFlex language project:
-*.src linguist-language=DataFlex
-*.pkg linguist-language=DataFlex
-*.vw linguist-language=DataFlex
-*.dg linguist-language=DataFlex
-*.sl linguist-language=DataFlex
-*.bp linguist-language=DataFlex
-*.wo linguist-language=DataFlex
-*.inc linguist-language=DataFlex
-*.rv linguist-language=DataFlex
-*.dd linguist-language=DataFlex
-*.frm linguist-language=DataFlex
+# .gitattributes for DataFlex workspaces
+# Patterns use [Xx] pairs because matching can be case-sensitive (CUSTOMER.FD vs customer.fd).
+# When several lines match a file, the later line wins.
+
+# Detect text files and store them with LF line endings, to avoid line-ending-only diffs.
+# Working-folder line endings still follow each user's Git settings.
+* text=auto
+
+# --- DataFlex source ---
+*.[Ss][Rr][Cc]       linguist-language=DataFlex
+*.[Pp][Kk][Gg]       linguist-language=DataFlex
+*.[Vv][Ww]           linguist-language=DataFlex
+*.[Dd][Gg]           linguist-language=DataFlex
+*.[Ss][Ll]           linguist-language=DataFlex
+*.[Bb][Pp]           linguist-language=DataFlex
+*.[Ww][Oo]           linguist-language=DataFlex
+*.[Rr][Vv]           linguist-language=DataFlex
+*.[Dd][Dd]           linguist-language=DataFlex
+*.[Ii][Nn][Cc]       linguist-language=DataFlex
+*.[Mm][Nn]           linguist-language=DataFlex
+*.[Tt][Pp][Ll]       linguist-language=DataFlex
+*.[Ff][Rr][Mm]       linguist-language=DataFlex
+# DataFlex compile/API headers are DataFlex source, not C/C++
+*.[Hh]               linguist-language=DataFlex
+
+# Table definitions: DataFlex code, but written by the tools
+*.[Ff][Dd]           linguist-language=DataFlex linguist-generated
+
+# --- Workspace and configuration files ---
+*.[Ss][Ww][Ss]       linguist-language=JSON
+*.[Ss][Ww][Ss].[Ll][Oo][Cc][Kk] linguist-generated
+*.[Ww][Ss]           linguist-language=INI
+
+# --- Embedded database files ---
+[Ff][Ii][Ll][Ee][Ll][Ii][Ss][Tt].[Cc][Ff][Gg] binary
+*.[Dd][Aa][Tt]       binary
+*.[Kk][0-9]          binary
+*.[Kk]1[0-9]         binary
+*.[Vv][Ll][Dd]       binary
+*.[Hh][Dd][Rr]       binary
+
+# --- Third-party and package-installed code: keep out of language statistics ---
+AppHtml/DfEngine/**  linguist-vendored
+AppHtml/DataFlexReports/** linguist-vendored
+AppHtml/CssThemes/** linguist-vendored
+DfPkg/**             linguist-vendored
 
 
-# Exclude compiled or generated files
-*.prn linguist-generated=true
-*.dbg linguist-generated=true
-*.dsk linguist-generated=true
-*.mtd linguist-generated=true
-*.dep linguist-generated=true
-*.fld linguist-generated=true
-*.pdp linguist-generated=true
-*.pkd linguist-generated=true
+# --- Documentation ---
+Help/**              linguist-documentation
+*.[Rr][Tt][Ff]       linguist-documentation
 
-
-# Language-stats fixes: GitHub misdetects several DataFlex workspace files.
-# Once DataFlex lands in github-linguist (PR #7479) the DataFlex mappings
-# switch from "suppress" to "count as DataFlex" automatically.
-
-
-# Workspace config is INI-format data; without this, *.ws is detected as
-# "Witcher Script" (a game-modding language).
-*.ws linguist-language=INI
-
-
-# DataFlex compile/API headers are DataFlex source, not C/C++.
-*.h linguist-language=DataFlex
-
-
-# gitattributes globs are case-sensitive on GitHub's servers; catch
-# capitalized variants (e.g. DRLanguage.Inc) that slip past *.inc.
-*.Inc linguist-language=DataFlex
-
-
-# Help output (HelpNDoc/RTF) is documentation, not code.
-Help/** linguist-documentation=true
-*.rtf linguist-documentation=true
-
-
-# Framework payload shipped into the workspace by DataFlex Studio.
-AppHtml/Debug.asp linguist-vendored=true
-AppHtml/DfEngine/** linguist-vendored=true
-AppHtml/CssThemes/** linguist-vendored=true
-AppHtml/DataFlexReports/** linguist-vendored=true
+# --- Generated files (normally ignored; marked in case any are committed) ---
+*.[Pp][Rr][Nn]       linguist-generated
+*.[Pp][Rr][Pp]       linguist-generated
+*.[Ee][Rr][Rr]       linguist-generated
+*.[Dd][Bb][Gg]       linguist-generated
+*.[Dd][Ee][Pp]       linguist-generated
+*.[Dd][Ss][Kk]       linguist-generated
+*.[Mm][Tt][Dd]       linguist-generated
+*.[Ll][Oo][Cc]       linguist-generated
+*.[Pp][Bb][Gg]       linguist-generated
+*.[Pp][Dd][Pp]       linguist-generated
+*.[Pp][Kk][Dd]       linguist-generated
+*.[Ff][Ll][Dd]       linguist-generated
+*.[Cc][Cc][Hh]       linguist-generated
+*.[Ll][Oo][Gg]       linguist-generated
+*.[Ee][Xx][Ee].[Mm][Aa][Nn][Ii][Ff][Ee][Ss][Tt] linguist-generated
