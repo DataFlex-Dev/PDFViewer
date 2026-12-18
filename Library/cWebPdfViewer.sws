@@ -5,6 +5,11 @@
     "description": "PdfViewer Library",
     "df": 26.0,
     "package": {
+        "htmlIncludes": [
+            "PdfViewer/WebPdfViewer.js",
+            "PdfViewer/WebPdfViewer.css"
+        ],
+        "icon": "pdf_viewer_icon.png",
         "install": [
             "${AppHtml}\\ViewerJS",
             "${AppHtml}\\PdfViewer"

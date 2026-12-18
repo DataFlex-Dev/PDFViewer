@@ -1,8 +1,8 @@
 {
     "dependencies": [
-        "DataFlex-dev/PDFViewer#1.0.0",
+        "DataFlex-dev/PDFViewer#1.0.1",
         "DataFlex-dev/Web UI Material Theme#1.0.4",
-        "DataFlex-dev/Web UI Server#1.0.57"
+        "DataFlex-dev/Web UI Server#1.0.58"
     ],
     "df": 26.0,
     "projects": [
